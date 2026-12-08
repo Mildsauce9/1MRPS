@@ -1,6 +1,6 @@
 allow_k8s_contexts('minikube')
 
-k8s_yaml(['k8s/postgres.yaml', 'k8s/api.yaml'])
+k8s_yaml(['infra/dev/k8s/postgres.yaml', 'infra/dev/k8s/api.yaml'])
 
 docker_build('1mrps-api', '.', dockerfile='Dockerfile',
              only=['go.mod', 'go.sum', 'cmd', 'internal'])
