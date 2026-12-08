@@ -1,0 +1,145 @@
+[
+  {
+    "create": "users",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "username",
+          "created_at"
+        ],
+        "properties": {
+          "username": {
+            "bsonType": "string"
+          },
+          "created_at": {
+            "bsonType": "date"
+          }
+        }
+      }
+    }
+  },
+  {
+    "createIndexes": "users",
+    "indexes": [
+      {
+        "key": {
+          "username": 1
+        },
+        "name": "username_unique",
+        "unique": true
+      }
+    ]
+  },
+  {
+    "create": "chats",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "user_ids",
+          "created_at"
+        ],
+        "properties": {
+          "user_ids": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "objectId"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "created_at": {
+            "bsonType": "date"
+          }
+        }
+      }
+    }
+  },
+  {
+    "createIndexes": "chats",
+    "indexes": [
+      {
+        "key": {
+          "user_ids": 1
+        },
+        "name": "user_ids"
+      }
+    ]
+  },
+  {
+    "create": "invites",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "created_by",
+          "invited_user_ids",
+          "chat_id",
+          "created_at"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "string"
+          },
+          "created_by": {
+            "bsonType": "objectId"
+          },
+          "invited_user_ids": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "objectId"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "chat_id": {
+            "bsonType": "objectId"
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "expires_at": {
+            "bsonType": "date"
+          }
+        }
+      }
+    }
+  },
+  {
+    "createIndexes": "invites",
+    "indexes": [
+      {
+        "key": {
+          "created_by": 1
+        },
+        "name": "created_by"
+      }
+    ]
+  },
+  {
+    "create": "pending_invites",
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "invite_ids"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "invite_ids": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+]

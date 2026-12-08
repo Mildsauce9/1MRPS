@@ -1,0 +1,14 @@
+[
+  {
+    "drop": "pending_invites"
+  },
+  {
+    "drop": "invites"
+  },
+  {
+    "drop": "chats"
+  },
+  {
+    "drop": "users"
+  }
+]

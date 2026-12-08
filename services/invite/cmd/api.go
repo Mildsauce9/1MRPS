@@ -6,8 +6,6 @@ import (
 	"net/http"
 	"time"
 
-	repo "github.com/Mildsauce9/1MRPS/internal/adapters/postgresql/sqlc"
-	"github.com/Mildsauce9/1MRPS/internal/games"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/jackc/pgx/v5"
@@ -27,11 +25,6 @@ func (app *application) mount() http.Handler {
 	r.Get("/health", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("all good!")) // This is the repsonse body that'll be returned to the request.
 	})
-
-	gameProcessor := games.NewProcessor(repo.New(app.db))
-	gameHandler := games.NewHandler(gameProcessor)
-
-	r.Get("/game", gameHandler.SelectGames)
 	return r
 }
 

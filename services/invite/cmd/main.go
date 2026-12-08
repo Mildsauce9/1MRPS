@@ -6,7 +6,6 @@ import (
 	"os"
 
 	"github.com/Mildsauce9/1MRPS/internal/env"
-	"github.com/jackc/pgx/v5"
 	"github.com/joho/godotenv"
 )
 
