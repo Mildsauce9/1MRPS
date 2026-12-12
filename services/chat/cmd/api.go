@@ -3,7 +3,7 @@ package main
 //import
 
 import (
-	"1MRPS/services/invite/internal/domain"
+	chathttp "1MRPS/services/chat/internal/infra/http"
 	"net/http"
 	"time"
 
@@ -26,7 +26,7 @@ func (app *application) mount() http.Handler {
 		w.Write([]byte("invite service is up!")) // This is the repsonse body that'll be returned to the request.
 	})
 
-	r.Post("/invite", domain.HandleInviteRequest)
+	r.Post("/invite", chathttp.HandleInviteRequest)
 
 	return r
 }

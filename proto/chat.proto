@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package chat;
+
+option go_package = "shared/proto/chat;chat";
+
+service ChatService {
+  rpc CreateChat(CreateChatRequest) returns (CreateChatResponse);
+}
+
+message CreateChatRequest {
+  // User creating the invite.
+  Users user_id = 1;
+  // Users being invited.
+  repeated string invited_user_ids = 2;
+}
+
+message CreateChatResponse {
+  bool status = 1;
+  
+}
+
+message Users{
+  string user_id = 1;
+
+}

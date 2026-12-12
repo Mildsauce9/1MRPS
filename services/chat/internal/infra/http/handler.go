@@ -1,4 +1,4 @@
-package domain
+package http
 
 import (
 	"1MRPS/shared/json"
