@@ -41,6 +41,9 @@
           "created_at"
         ],
         "properties": {
+          "created_by": {
+            "bsonType": "objectId"
+          },
           "user_ids": {
             "bsonType": "array",
             "items": {
@@ -51,6 +54,30 @@
           },
           "created_at": {
             "bsonType": "date"
+          }, 
+          "messages": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "object",
+              "required": ["_id", "from", "text", "at", "status"],
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "from": {
+                  "bsonType": "objectId"
+                },
+                "text": {
+                  "bsonType": "string"
+                },
+                "at": {
+                  "bsonType": "date"
+                },
+                "status": {
+                  "bsonType": "string"
+                }
+              }
+            }
           }
         }
       }
@@ -141,5 +168,17 @@
         }
       }
     }
+  },
+  {
+    "createIndexes": "requests",
+    "indexes": [
+      {
+        "key": {
+          "created_at": 1
+        },
+        "name": "created_at_ttl",
+        "expireAfterSeconds": 86400
+      }
+    ]
   }
 ]
