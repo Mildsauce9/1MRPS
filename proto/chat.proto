@@ -2,10 +2,20 @@ syntax = "proto3";
 
 package chat;
 
+import "google/protobuf/timestamp.proto";
+
 option go_package = "shared/proto/chat;chat";
 
 service ChatService {
   rpc CreateChat(CreateChatRequest) returns (CreateChatResponse);
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse);
+  rpc GetChat(GetChatRequest) returns (GetChatResponse);
+}
+
+// Metadata the API layer attaches to every request.
+message RequestMeta {
+  // Unique per logical request. A retry reuses it, along with the same body.
+  string request_id = 1;
 }
 
 message CreateChatRequest {
@@ -13,14 +23,55 @@ message CreateChatRequest {
   Users user_id = 1;
   // Users being invited.
   repeated string invited_user_ids = 2;
+  RequestMeta meta = 3;
 }
 
 message CreateChatResponse {
   bool status = 1;
-  
+  string chat_id = 2;
 }
 
 message Users{
   string user_id = 1;
 
+}
+
+
+message SendMessageRequest {
+  // User sending the message.
+  Users user_id = 1;
+  Message message = 2;
+  RequestMeta meta = 3;
+}
+
+message SendMessageResponse {
+  bool status = 1;
+  // The message as saved.
+  ChatMessage message = 2;
+}
+
+message Message {
+  string chat_id = 1;
+  string message = 2;
+}
+
+message GetChatRequest {
+  // User asking for the chat; must be a member.
+  Users user_id = 1;
+  string chat_id = 2;
+  RequestMeta meta = 3;
+}
+
+message GetChatResponse {
+  // Oldest first.
+  repeated ChatMessage messages = 1;
+}
+
+// A message as stored in a chat.
+message ChatMessage {
+  string id = 1;
+  string from = 2;
+  string text = 3;
+  google.protobuf.Timestamp at = 4;
+  string status = 5;
 }

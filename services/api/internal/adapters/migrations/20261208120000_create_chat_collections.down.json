@@ -1,5 +1,8 @@
 [
   {
+    "drop": "requests"
+  },
+  {
     "drop": "pending_invites"
   },
   {
