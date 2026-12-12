@@ -3,14 +3,12 @@ package main
 //import
 
 import (
+	chathttp "1MRPS/services/chat/internal/infra/http"
 	"net/http"
 	"time"
 
-	repo "github.com/Mildsauce9/1MRPS/internal/adapters/postgresql/sqlc"
-	"github.com/Mildsauce9/1MRPS/internal/games"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
-	"github.com/jackc/pgx/v5"
 )
 
 //mount
@@ -25,13 +23,11 @@ func (app *application) mount() http.Handler {
 	r.Use(middleware.Recoverer)
 
 	r.Get("/health", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("all good!")) // This is the repsonse body that'll be returned to the request.
+		w.Write([]byte("invite service is up!")) // This is the repsonse body that'll be returned to the request.
 	})
 
-	gameProcessor := games.NewProcessor(repo.New(app.db))
-	gameHandler := games.NewHandler(gameProcessor)
+	r.Post("/invite", chathttp.HandleInviteRequest)
 
-	r.Get("/game", gameHandler.SelectGames)
 	return r
 }
 
@@ -52,14 +48,8 @@ func (app *application) run(h http.Handler) error {
 
 type application struct {
 	config config
-	db     *pgx.Conn
 }
 
 type config struct {
 	addr string
-	db   dbConfig
-}
-
-type dbConfig struct {
-	dsn string
 }
